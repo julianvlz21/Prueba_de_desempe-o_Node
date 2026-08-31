@@ -5,6 +5,8 @@ import { swaggerSpec } from "./docs/swagger.js";
 import userRoutes from "./routes/user.routes.js";
 import authRoutes from "./routes/auth.routes.js";
 import clinicRoutes from "./routes/clinic.routes.js";
+import warehouseRoutes from "./routes/warehouse.routes.js";
+import medicationRoutes from "./routes/medication.routes.js";
 
 const app = express();
 
@@ -30,6 +32,8 @@ app.get("/api-docs.json", (req, res) => res.json(swaggerSpec));
 app.use("/api", authRoutes);
 app.use("/api", userRoutes);
 app.use("/api", clinicRoutes);
+app.use("/api", warehouseRoutes);
+app.use("/api", medicationRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ message: "Route not found" });
