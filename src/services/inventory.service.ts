@@ -4,7 +4,7 @@ import * as medicationRepository from "../repositories/medication.repository.js"
 import Inventory from "../models/inventory.model.js";
 import { AppError } from "../utils/errors.js";
 import { parsePagination, buildPaginatedResponse } from "../utils/pagination.js";
-import { PaginatedResponse } from "../types/common.js";
+import type { PaginatedResponse } from "../types/common.js";
 
 export interface CreateInventoryInput {
   warehouseId: number;

@@ -1,4 +1,4 @@
-import { PaginatedResponse } from "../types/common.js";
+import type { PaginatedResponse } from "../types/common.js";
 
 /**
  * Normaliza query page/limit a valores seguros.

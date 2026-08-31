@@ -2,7 +2,7 @@ import * as medicationRepository from "../repositories/medication.repository.js"
 import Medication from "../models/medication.model.js";
 import { AppError } from "../utils/errors.js";
 import { parsePagination, buildPaginatedResponse } from "../utils/pagination.js";
-import { PaginatedResponse } from "../types/common.js";
+import type { PaginatedResponse } from "../types/common.js";
 
 const VALID_ESTADOS = ["disponible", "no_disponible", "eliminado"] as const;
 

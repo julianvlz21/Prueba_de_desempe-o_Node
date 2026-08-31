@@ -12,7 +12,7 @@ import Clinic from "./clinic.model.js";
 import Medication from "./medication.model.js";
 import Warehouse from "./warehouse.model.js";
 import User from "./user.model.js";
-import { RequestStatus } from "../types/requestStatus.js";
+import type { RequestStatus } from "../types/requestStatus.js";
 
 /**
  * Solicitud de abastecimiento de medicamentos.

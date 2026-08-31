@@ -2,7 +2,7 @@ import * as warehouseRepository from "../repositories/warehouse.repository.js";
 import Warehouse from "../models/warehouse.model.js";
 import { AppError } from "../utils/errors.js";
 import { parsePagination, buildPaginatedResponse } from "../utils/pagination.js";
-import { PaginatedResponse } from "../types/common.js";
+import type { PaginatedResponse } from "../types/common.js";
 
 const VALID_ESTADOS = ["activo", "inactivo", "eliminado"] as const;
 

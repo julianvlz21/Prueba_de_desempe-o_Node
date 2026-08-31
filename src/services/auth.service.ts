@@ -1,7 +1,8 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import * as userRepository from "../repositories/user.repository.js";
-import { isValidRole, Role, ROLES } from "../types/roles.js";
+import { isValidRole, ROLES } from "../types/roles.js";
+import type { Role } from "../types/roles.js";
 import { AppError } from "../utils/errors.js";
 
 /**

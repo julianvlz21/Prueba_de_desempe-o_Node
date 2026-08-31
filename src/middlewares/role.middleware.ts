@@ -1,6 +1,6 @@
 import { Response, NextFunction } from "express";
 import { AuthRequest } from "./auth.middleware.js";
-import { Role } from "../types/roles.js";
+import type { Role } from "../types/roles.js";
 
 /**
  * Middleware de autorización por roles.

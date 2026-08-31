@@ -1,5 +1,5 @@
 import { Table, Column, Model, DataType, PrimaryKey, AutoIncrement } from "sequelize-typescript";
-import { Role } from "../types/roles.js";
+import type { Role } from "../types/roles.js";
 
 /**
  * Usuario del sistema con rol y estado para soft-delete.

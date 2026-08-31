@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import * as userRepository from "../repositories/user.repository.js";
-import { Role } from "../types/roles.js";
+import type { Role } from "../types/roles.js";
 
 interface CreateUserInput {
   name: string;
