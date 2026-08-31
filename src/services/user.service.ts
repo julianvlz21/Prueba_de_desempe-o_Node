@@ -31,11 +31,7 @@ export const createUserService = async (input: CreateUserInput) => {
     throw new Error("JWT_SECRET_KEY not defined");
   }
 
-  const token = jwt.sign(
-    { id: user.id, email: user.email },
-    secret,
-    { expiresIn: process.env.JWT_EXPIRE_IN || "15m" } as any
-  );
+  const token = jwt.sign({ id: user.id, email: user.email }, secret,{ expiresIn: process.env.JWT_EXPIRE_IN || "15m" } as any );
 
   return {
     user: {
