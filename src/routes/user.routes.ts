@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { createUser, getUsers } from "../controllers/user.controller.js";
+import { authMiddleware } from "../middlewares/auth.middleware.js";
 
 const router = Router();
 
@@ -29,6 +30,11 @@ const router = Router();
  *               password:
  *                 type: string
  *                 example: "Password123"
+ *               role:
+ *                 type: string
+ *                 enum: [administrador, gestor_solicitudes]
+ *                 example: "gestor_solicitudes"
+ *                 description: "Rol opcional, por defecto gestor_solicitudes (público sin JWT)"
  *     responses:
  *       201:
  *         description: Usuario creado exitosamente
@@ -39,6 +45,7 @@ const router = Router();
  *                 id: 1
  *                 name: "Ana"
  *                 email: "ana@example.com"
+ *                 role: "gestor_solicitudes"
  *               token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
  *       400:
  *         description: Datos inválidos (campos faltantes o password < 8)
@@ -61,8 +68,10 @@ router.post("/users", createUser);
  * @swagger
  * /api/users:
  *   get:
- *     summary: Obtener todos los usuarios
+ *     summary: Obtener todos los usuarios (requiere JWT)
  *     tags: [Users]
+ *     security:
+ *       - bearerAuth: []
  *     responses:
  *       200:
  *         description: Lista de usuarios obtenida exitosamente
@@ -72,9 +81,13 @@ router.post("/users", createUser);
  *               - id: 1
  *                 name: "Ana"
  *                 email: "ana@example.com"
+ *                 role: "administrador"
  *               - id: 2
  *                 name: "Juan"
  *                 email: "juan@example.com"
+ *                 role: "gestor_solicitudes"
+ *       401:
+ *         description: No autenticado — falta o token inválido
  *       500:
  *         description: Error interno del servidor
  *         content:
@@ -82,6 +95,6 @@ router.post("/users", createUser);
  *             example:
  *               message: "Internal server error"
  */
-router.get("/users", getUsers);
+router.get("/users", authMiddleware, getUsers);
 
 export default router;

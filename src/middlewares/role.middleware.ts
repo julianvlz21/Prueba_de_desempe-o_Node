@@ -8,19 +8,22 @@ import { Role } from "../types/roles.js";
  * @example authorizeRoles("administrador")
  */
 export const authorizeRoles = (...allowedRoles: Role[]) => {
-  return (req: AuthRequest, res: Response, next: NextFunction) => {
+  return (req: AuthRequest, res: Response, next: NextFunction): void => {
     if (!req.user) {
-      return res.status(401).json({ message: "No autenticado" });
+      res.status(401).json({ message: "No autenticado" });
+      return;
     }
 
-    const userRole = (req.user as unknown as { role?: Role }).role;
+    const userRole = req.user.role;
 
     if (!userRole) {
-      return res.status(403).json({ message: "Rol no definido en token — reautentica" });
+      res.status(403).json({ message: "Rol no definido en token — reautentica" });
+      return;
     }
 
     if (!allowedRoles.includes(userRole)) {
-      return res.status(403).json({ message: `Rol '${userRole}' no autorizado para este recurso` });
+      res.status(403).json({ message: `Rol '${userRole}' no autorizado para este recurso` });
+      return;
     }
 
     next();

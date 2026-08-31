@@ -1,20 +1,22 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import * as userRepository from "../repositories/user.repository.js";
+import { Role } from "../types/roles.js";
 
 interface CreateUserInput {
   name: string;
   email: string;
   password: string;
+  role?: Role;
 }
 
 export const createUserService = async (input: CreateUserInput) => {
-  const { name, email, password } = input;
+  const { name, email, password, role } = input;
 
-  const existingUser = await userRepository.findByEmail(email);
+  const existingUser = await userRepository.findByEmail(email.trim().toLowerCase());
   if (existingUser) {
-    const error: any = new Error("Email already registered");
-    error.status = 409;
+    const error: unknown = new Error("Email already registered");
+    (error as { status?: number }).status = 409;
     throw error;
   }
 
@@ -22,8 +24,10 @@ export const createUserService = async (input: CreateUserInput) => {
 
   const user = await userRepository.create({
     name,
-    email,
+    email: email.trim().toLowerCase(),
     password: hashedPassword,
+    role: role ?? "gestor_solicitudes",
+    estado: "activo",
   });
 
   const secret = process.env.JWT_SECRET_KEY;
@@ -31,13 +35,14 @@ export const createUserService = async (input: CreateUserInput) => {
     throw new Error("JWT_SECRET_KEY not defined");
   }
 
-  const token = jwt.sign({ id: user.id, email: user.email }, secret,{ expiresIn: process.env.JWT_EXPIRE_IN || "15m" } as any );
+  const token = jwt.sign({ id: user.id, email: user.email, role: user.role }, secret, { expiresIn: (process.env.JWT_EXPIRE_IN || "15m") as string } as never);
 
   return {
     user: {
       id: user.id,
       name: user.name,
       email: user.email,
+      role: user.role,
     },
     token,
   };
@@ -45,4 +50,8 @@ export const createUserService = async (input: CreateUserInput) => {
 
 export const getAllUsersService = async () => {
   return userRepository.findAll();
+};
+
+export const getUserByIdService = async (id: number) => {
+  return userRepository.findById(id);
 };
