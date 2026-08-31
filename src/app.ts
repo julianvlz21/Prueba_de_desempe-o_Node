@@ -7,6 +7,7 @@ import authRoutes from "./routes/auth.routes.js";
 import clinicRoutes from "./routes/clinic.routes.js";
 import warehouseRoutes from "./routes/warehouse.routes.js";
 import medicationRoutes from "./routes/medication.routes.js";
+import inventoryRoutes from "./routes/inventory.routes.js";
 
 const app = express();
 
@@ -34,6 +35,7 @@ app.use("/api", userRoutes);
 app.use("/api", clinicRoutes);
 app.use("/api", warehouseRoutes);
 app.use("/api", medicationRoutes);
+app.use("/api", inventoryRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ message: "Route not found" });
