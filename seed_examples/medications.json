@@ -1,0 +1,4 @@
+[
+  { "nombre": "Amoxicilina 500mg", "codigo": "MED-SEED-001", "descripcion": "Antibiótico", "laboratorio": "Genfar" },
+  { "nombre": "Loratadina 10mg", "codigo": "MED-SEED-002", "descripcion": "Antihistamínico", "laboratorio": "Bayer" }
+]

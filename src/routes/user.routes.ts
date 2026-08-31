@@ -68,7 +68,7 @@ router.post("/users", createUser);
  * @swagger
  * /api/users:
  *   get:
- *     summary: Obtener todos los usuarios (requiere JWT)
+ *     summary: Obtener todos los usuarios 
  *     tags: [Users]
  *     security:
  *       - bearerAuth: []
@@ -95,6 +95,6 @@ router.post("/users", createUser);
  *             example:
  *               message: "Internal server error"
  */
-router.get("/users", authMiddleware, getUsers);
+router.get("/users", getUsers);
 
 export default router;

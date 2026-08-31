@@ -1,0 +1,4 @@
+[
+  { "nombre": "Clínica Seed Norte", "nit": "900000001-1", "direccion": "Cra 1 #10-20", "telefono": "3001111111" },
+  { "nombre": "Clínica Seed Sur", "nit": "900000002-1", "direccion": "Calle 5 #30-40", "telefono": "3002222222" }
+]

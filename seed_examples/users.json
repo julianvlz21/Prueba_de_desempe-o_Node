@@ -1,0 +1,4 @@
+[
+  { "name": "Admin Seed", "email": "admin.seed@test.com", "password": "Password123", "role": "administrador" },
+  { "name": "Gestor Seed", "email": "gestor.seed@test.com", "password": "Password123", "role": "gestor_solicitudes" }
+]
