@@ -1,7 +1,7 @@
 import "reflect-metadata";
 import { Sequelize } from "sequelize-typescript";
 import dotenv from "dotenv";
-import User from "../models/user.model.js";
+import { allModels, initAssociations } from "../models/index.js";
 
 dotenv.config();
 
@@ -12,9 +12,11 @@ const sequelize = new Sequelize({
   database: process.env.DB_DATABASE,
   username: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
-  models: [User],
+  models: [...allModels],
   logging: false,
 });
+
+initAssociations();
 
 export const connectDB = async (): Promise<void> => {
   try {

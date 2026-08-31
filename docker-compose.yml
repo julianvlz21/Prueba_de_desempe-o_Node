@@ -1,13 +1,45 @@
 services:
+  db:
+    image: postgres:16-alpine
+    container_name: postgres_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-backend_db}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-12345}
+    ports:
+      # 5433 evita colisión con Postgres local en 5432 (detectado LISTEN 127.0.0.1:5432).
+      # Si no tienes Postgres en host, cambia a "5432:5432" o define DB_HOST_PORT=5432 en .env
+      - "${DB_HOST_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_DATABASE:-backend_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
   backend:
     build: .
     container_name: backend
     ports:
-      - "3005:3005"
+      - "${APP_PORT:-3005}:3005"
     env_file:
       - .env
+    environment:
+      # Override para que dentro de Docker Compose use el servicio 'db'.
+      # Sin esto, .env trae host.docker.internal que requiere Postgres en host.
+      DB_HOST: db
+      DB_PORT: 5432
+    depends_on:
+      db:
+        condition: service_healthy
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
       - .:/app
       - /app/node_modules
+
+volumes:
+  pgdata:
